@@ -1,0 +1,182 @@
+/* =====================================================
+   responsive.css
+   Media queries para tablet e mobile
+   VM Financeira – Trabalho Acadêmico
+
+   Breakpoints:
+     - Desktop:  > 1024px  (layout padrão com sidebar fixa)
+     - Tablet:   768px – 1024px
+     - Mobile:   < 768px   (sidebar off-canvas)
+===================================================== */
+
+/* ══════════════════════════════════════════
+   TABLET  (768px – 1024px)
+══════════════════════════════════════════ */
+@media (max-width: 1024px) {
+
+  /* Reduz largura da sidebar */
+  :root {
+    --sidebar-width: 200px;
+  }
+
+  /* Padding menor no conteúdo */
+  .page-header {
+    padding: 2rem 2rem 0;
+  }
+
+  .form-card {
+    margin: 1.5rem 2rem 2rem;
+    padding: 1.75rem 1.75rem;
+  }
+
+  /* Campos de data e select ocupam mais espaço */
+  .input-field--date,
+  .input-date-wrapper,
+  .select-wrapper,
+  .input-field--select {
+    max-width: 100%;
+  }
+
+  /* Botões: Cancelar fixo, Salvar cresce */
+  .btn--primary {
+    max-width: none;
+  }
+}
+
+/* ══════════════════════════════════════════
+   MOBILE  (< 768px)
+══════════════════════════════════════════ */
+@media (max-width: 767px) {
+
+  /* Sidebar vira off-canvas (desliza da esquerda) */
+  .sidebar {
+    transform: translateX(-100%);
+    width: 260px;
+    box-shadow: 4px 0 20px rgba(0,0,0,0.35);
+  }
+
+  /* Classe adicionada via JS quando o menu está aberto */
+  .sidebar--open {
+    transform: translateX(0);
+  }
+
+  /* Botão fechar aparece no mobile */
+  .sidebar-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Topbar aparece */
+  .topbar {
+    display: flex;
+  }
+
+  /* Conteúdo principal sem margem lateral (sidebar sumiu) */
+  .main-content {
+    margin-left: 0;
+  }
+
+  /* Cabeçalho */
+  .page-header {
+    padding: 1.5rem 1rem 0;
+  }
+
+  .page-title {
+    font-size: 1.5rem;
+  }
+
+  /* Card do formulário */
+  .form-card {
+    margin: 1.25rem 1rem 1.5rem;
+    padding: 1.25rem 1rem;
+    border-radius: var(--radius-lg);
+  }
+
+  /* Campos de data e select: largura total */
+  .input-field--date,
+  .input-date-wrapper,
+  .select-wrapper,
+  .input-field--select {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  /* Botões empilhados no mobile */
+  .form-actions {
+    flex-direction: column-reverse;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  .btn {
+    width: 100%;
+    max-width: 100%;
+    text-align: center;
+    padding: 0.875rem 1rem;
+  }
+
+  .btn--cancel {
+    min-width: unset;
+  }
+
+  .btn--primary {
+    max-width: 100%;
+  }
+
+  /* Toast menor no mobile */
+  .toast {
+    bottom: 1rem;
+    right: 1rem;
+    left: 1rem;
+    right: 1rem;
+    border-radius: var(--radius-md);
+    justify-content: center;
+  }
+}
+
+/* ══════════════════════════════════════════
+   MOBILE PEQUENO  (< 400px)
+══════════════════════════════════════════ */
+@media (max-width: 399px) {
+
+  .page-title {
+    font-size: 1.25rem;
+  }
+
+  .page-subtitle {
+    font-size: 0.8125rem;
+  }
+
+  .field-label {
+    font-size: 0.8125rem;
+  }
+
+  .input-field {
+    font-size: 0.8125rem;
+    padding: 0.65rem 0.875rem;
+  }
+
+  .form-card {
+    margin: 1rem 0.75rem 1.25rem;
+    padding: 1rem 0.875rem;
+  }
+}
+
+/* ══════════════════════════════════════════
+   LARGE DESKTOP  (> 1280px)
+══════════════════════════════════════════ */
+@media (min-width: 1280px) {
+
+  .form-card {
+    padding: 2.5rem 2.5rem;
+  }
+
+  .page-header {
+    padding: 3rem 3rem 0;
+  }
+
+  .form-card {
+    margin: 2rem 3rem 3rem;
+  }
+}
